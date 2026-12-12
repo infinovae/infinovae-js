@@ -3,7 +3,7 @@
 The JavaScript and TypeScript client for the [Infinovae](https://www.infinovae.com) REST API.
 
 - **Every public operation, typed**: `client.invoice.list()`, `client.invoice.validate(id, body)`,
-  `client.thirdparty.customers.create(body)`: 4,275 operations in 126 modules, named after the
+  `client.thirdparty.customers.create(body)`: more than 4,000 operations in over 120 modules, named after the
   API's `operationId`s, with their parameters, bodies and answers typed from Infinovae's public
   OpenAPI contract.
 - **The tedious parts handled**: retries on `429` and `503` (honouring `Retry-After`), an

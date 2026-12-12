@@ -196,6 +196,7 @@ export interface components {
         amount: number;
         method: string;
         bankAccount: string;
+        card: string;
         bankEntry: string;
         bankEntryNumber: string;
         reference: string;
@@ -1010,6 +1011,7 @@ export interface operations {
           amount: number;
           method?: string;
           bankAccount?: string;
+          card?: string;
           reference?: string;
           note?: string;
         };

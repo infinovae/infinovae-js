@@ -280,6 +280,7 @@ export interface components {
           debit: string;
           total: number;
           count: number;
+          receipts: number;
           exact: boolean;
         }[];
         claims: {
@@ -1887,6 +1888,26 @@ export interface operations {
         content: {
           "application/json": {
             data: components["schemas"]["BankCard"];
+          };
+        };
+      };
+    };
+  };
+  "bank.cards.accountingProposal.get": {
+    parameters: {
+      query: {
+        bankAccount: string;
+      };
+      path?: never;
+    };
+    responses: {
+      200: {
+        content: {
+          "application/json": {
+            data: {
+              number: string;
+              label: string;
+            } | null;
           };
         };
       };

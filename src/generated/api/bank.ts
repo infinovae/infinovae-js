@@ -33,6 +33,7 @@ export const operations: readonly OperationRow[] = [
   ["bank.accounts.statements.list", "get", "/bank-accounts/{id}/statements", 20],
   ["bank.accounts.stats.balances.list", "get", "/bank-accounts/stats/balances", 16],
   ["bank.accounts.update", "patch", "/bank-accounts/{id}", 1],
+  ["bank.cards.accountingProposal.get", "get", "/bank-cards/accounting-proposal", 16],
   ["bank.cards.create", "post", "/bank-cards", 1],
   ["bank.cards.cycles.get", "get", "/bank-cards/{id}/cycles", 0],
   ["bank.cards.delete", "delete", "/bank-cards/{id}", 0],
@@ -150,6 +151,10 @@ export interface BankApi {
       update(id: PathParam, body: JsonBody<O['bank.accounts.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['bank.accounts.update'], 200>>;
     };
     cards: {
+      accountingProposal: {
+        /** `GET /bank-cards/accounting-proposal` · `bank:write` */
+        get(query: QueryOf<O['bank.cards.accountingProposal.get']>, options?: RequestOptions): Promise<JsonResult<O['bank.cards.accountingProposal.get'], 200>>;
+      };
       /** `POST /bank-cards` · `bank:write` */
       create(body: JsonBody<O['bank.cards.create']>, options?: RequestOptions<never>): Promise<JsonResult<O['bank.cards.create'], 201>>;
       cycles: {

@@ -239,7 +239,7 @@ you do not know, and expect values you do not know in enumerations.
 ## Bundle size
 
 The runtime is small (about 37 kB of hand-written code and a 360 kB table of operations, 56 kB
-gzipped together); the types are large (about 6 MB of declarations, one file per module) but cost
+gzipped together); the types are large (about 4.7 MB of declarations, two files per module) but cost
 nothing at run time.
 
 ## For the maintainer: publishing

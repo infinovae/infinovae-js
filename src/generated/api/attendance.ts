@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/attendance.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   PathParam,
@@ -191,7 +192,7 @@ export interface AttendanceApi {
     month: {
       export: {
         /** `GET /attendance/month/export` · `attendance:export` */
-        get(query: QueryOf<O['attendance.month.export.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['attendance.month.export.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /attendance/month/forfait-rest` · `attendance:lock` */
       forfaitRest(body: JsonBody<O['attendance.month.forfaitRest']>, options?: RequestOptions<never>): Promise<JsonResult<O['attendance.month.forfaitRest'], 200>>;
@@ -216,7 +217,7 @@ export interface AttendanceApi {
     };
     photo: {
       /** `GET /attendance/{id}/photo/{side}` · `attendance:read` */
-      get(id: PathParam, side: PathParam, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, side: PathParam, options?: RequestOptions): Promise<FileResponse>;
     };
     qrPosters: {
       /** `GET /attendance/qr-posters` · `attendance:kiosk` */

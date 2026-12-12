@@ -179,7 +179,7 @@ export interface OrderApi {
     };
     proforma: {
       /** `GET /orders/{id}/proforma` · `order:read` */
-      get(id: PathParam, query?: QueryOf<O['order.proforma.get']>, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, query?: QueryOf<O['order.proforma.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     /** `POST /orders/{id}/project` · `order:write` */
     project(id: PathParam, body: JsonBody<O['order.project']>, options?: RequestOptions<never>): Promise<JsonResult<O['order.project'], 200>>;

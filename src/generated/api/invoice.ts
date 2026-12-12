@@ -316,7 +316,7 @@ export interface InvoiceApi {
         get(query: QueryOf<O['invoice.payments.summary.get']>, options?: RequestOptions): Promise<JsonResult<O['invoice.payments.summary.get'], 200>>;
         print: {
           /** `GET /payments/summary/print` · `invoice:read` */
-          get(query: QueryOf<O['invoice.payments.summary.print.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['invoice.payments.summary.print.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
       };
     };

@@ -44,7 +44,7 @@ export interface IntraeuApi {
       file(id: PathParam, body: JsonBody<O['intraeu.declarations.file']>, options?: RequestOptions<never>): Promise<JsonResult<O['intraeu.declarations.file'], 200>>;
       files: {
         /** `GET /intraeu/declarations/{id}/files/{format}` · `intraeu:read` */
-        get(id: PathParam, format: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, format: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /intraeu/declarations/{id}` · `intraeu:read` */
       get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['intraeu.declarations.get'], 200>>;

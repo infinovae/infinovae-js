@@ -195,12 +195,18 @@ export interface components {
       project: string | null;
       assignee: string | null;
       assigneeLabel: string;
+      /** Format: date-time */
       assignedAt: string | null;
       resolution: string;
+      /** Format: date-time */
       resolvedAt: string | null;
+      /** Format: date-time */
       closedAt: string | null;
+      /** Format: date-time */
       firstResponseAt: string | null;
+      /** Format: date-time */
       dueResponseAt: string | null;
+      /** Format: date-time */
       dueResolveAt: string | null;
       late: boolean;
       serviceLevel: string | null;
@@ -210,8 +216,11 @@ export interface components {
       subcontractorLabel: string;
       ola: {
         name: string;
+        /** Format: date-time */
         startedAt: string;
+        /** Format: date-time */
         dueAt: string | null;
+        /** Format: date-time */
         endedAt: string | null;
       } | null;
       template: string | null;
@@ -225,14 +234,18 @@ export interface components {
       teamLabel: string;
       /** @enum {string} */
       approval: "none" | "pending" | "approved" | "refused";
+      /** Format: date-time */
       lastReplyAt: string | null;
+      /** Format: date-time */
       lastCustomerAt: string | null;
       privateNote: string;
       lang: string;
       custom: {
         [key: string]: unknown;
       };
+      /** Format: date-time */
       createdAt: string;
+      /** Format: date-time */
       updatedAt: string;
       version: number;
     };

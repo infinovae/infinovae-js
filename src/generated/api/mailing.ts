@@ -122,7 +122,7 @@ export interface MailingApi {
     recipients: {
       export: {
         /** `GET /mailings/{id}/recipients/export` · `mailing:read` */
-        get(id: PathParam, query?: QueryOf<O['mailing.recipients.export.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['mailing.recipients.export.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /mailings/{id}/recipients` · `mailing:read` */
       list(id: PathParam, query?: QueryOf<O['mailing.recipients.list']>, options?: RequestOptions): Promise<JsonResult<O['mailing.recipients.list'], 200>>;

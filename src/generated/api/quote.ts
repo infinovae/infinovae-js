@@ -111,7 +111,7 @@ export interface QuoteApi {
     delete(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['quote.delete'], 200>>;
     dpgf: {
       /** `GET /quotes/{id}/dpgf` · `quote:read` */
-      get(id: PathParam, query?: QueryOf<O['quote.dpgf.get']>, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, query?: QueryOf<O['quote.dpgf.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     /** `POST /quotes/{id}/draft` · `quote:write` */
     draft(id: PathParam, body: JsonBody<O['quote.draft']>, options?: RequestOptions<never>): Promise<JsonResult<O['quote.draft'], 200>>;
@@ -175,7 +175,7 @@ export interface QuoteApi {
     };
     proforma: {
       /** `GET /quotes/{id}/proforma` · `quote:read` */
-      get(id: PathParam, query?: QueryOf<O['quote.proforma.get']>, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, query?: QueryOf<O['quote.proforma.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     /** `POST /quotes/{id}/project` · `quote:write` */
     project(id: PathParam, body: JsonBody<O['quote.project']>, options?: RequestOptions<never>): Promise<JsonResult<O['quote.project'], 200>>;

@@ -292,7 +292,7 @@ export interface components {
       components: {
         product: string;
         /**
-         * @description Quantity in minor units, scale 3.
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
          *
          *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
          */
@@ -318,6 +318,11 @@ export interface components {
               name: string;
               formula: string;
               counted: boolean;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               value: number;
             }[];
           } | null;
@@ -357,6 +362,11 @@ export interface components {
             name: string;
             formula: string;
             counted: boolean;
+            /**
+             * @description Quantity in minor units, scale 3 (1 = 10^-3).
+             *
+             *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+             */
             value: number;
           }[];
         } | null;
@@ -810,7 +820,7 @@ export interface operations {
           components?: {
             product: string;
             /**
-             * @description Quantity in minor units, scale 3.
+             * @description Quantity in minor units, scale 3 (1 = 10^-3).
              *
              *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
              */
@@ -1246,7 +1256,7 @@ export interface operations {
           components?: {
             product: string;
             /**
-             * @description Quantity in minor units, scale 3.
+             * @description Quantity in minor units, scale 3 (1 = 10^-3).
              *
              *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
              */

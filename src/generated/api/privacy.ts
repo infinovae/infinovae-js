@@ -21,7 +21,7 @@ export interface PrivacyApi {
   readonly privacy: {
     export: {
       /** `GET /privacy/{target}/{id}/export` · `privacy:export` */
-      get(target: PathParam, id: PathParam, query?: QueryOf<O['privacy.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(target: PathParam, id: PathParam, query?: QueryOf<O['privacy.export.get']>, options?: RequestOptions): Promise<JsonResult<O['privacy.export.get'], 200>>;
     };
     register: {
       /** `GET /privacy/register` · `module:read` */

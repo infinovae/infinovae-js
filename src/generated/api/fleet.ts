@@ -294,7 +294,7 @@ export interface FleetApi {
          * `GET /vehicle-costs/export` · `fleet:export`
          * Not a paged list: answered whole.
          */
-        get(query?: QueryOf<O['fleet.vehicleCosts.export.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query?: QueryOf<O['fleet.vehicleCosts.export.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       exportData: {
         /** `POST /vehicle-costs/export-data/aggregate` · `fleet:export` */
@@ -693,7 +693,7 @@ export interface FleetApi {
       };
       labels: {
         /** `GET /vehicles/labels` · `fleet:manage` */
-        get(query: QueryOf<O['fleet.vehicles.labels.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['fleet.vehicles.labels.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /vehicles` · `fleet:read` */
       list(query?: QueryOf<O['fleet.vehicles.list']>, options?: RequestOptions): Promise<JsonResult<O['fleet.vehicles.list'], 200>>;

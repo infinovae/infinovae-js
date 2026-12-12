@@ -86,7 +86,7 @@ export interface MemberApi {
        * `GET /members/cards` · `member:read`
        * Not a paged list: answered whole.
        */
-      get(query: QueryOf<O['member.cards.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['member.cards.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     categories: {
       /** `GET /members/{id}/categories` · `member:read` */
@@ -109,7 +109,7 @@ export interface MemberApi {
        * `GET /members/export` · `member:export`
        * Not a paged list: answered whole.
        */
-      get(query?: QueryOf<O['member.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query?: QueryOf<O['member.export.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     exportData: {
       /** `POST /members/export-data/aggregate` · `member:export` */
@@ -136,7 +136,7 @@ export interface MemberApi {
        * `GET /members/labels` · `member:read`
        * Not a paged list: answered whole.
        */
-      get(query: QueryOf<O['member.labels.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['member.labels.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     /** `GET /members` · `member:read` */
     list(query?: QueryOf<O['member.list']>, options?: RequestOptions): Promise<JsonResult<O['member.list'], 200>>;

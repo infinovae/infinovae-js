@@ -58,7 +58,7 @@ export interface EcmApi {
       listAll(query: Omit<QueryOf<O['ecm.files.list']>, 'page'>, options?: RequestOptions): PageIterator<ListItem<O['ecm.files.list']>>;
       preview: {
         /** `GET /ecm/files/{id}/preview` · `ecm:read`, `ecm:own` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `PATCH /ecm/files/{id}` · `ecm:write`, `ecm:own` */
       update(id: PathParam, body: JsonBody<O['ecm.files.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['ecm.files.update'], 200>>;

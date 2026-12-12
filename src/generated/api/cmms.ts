@@ -181,7 +181,7 @@ export interface CmmsApi {
       };
       certificate: {
         /** `GET /equipment-inspections/{id}/certificate` · `equipment:read` */
-        get(id: PathParam, query?: QueryOf<O['cmms.equipmentInspections.certificate.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['cmms.equipmentInspections.certificate.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /equipment-inspections` · `equipment:write` */
       create(body: JsonBody<O['cmms.equipmentInspections.create']>, options?: RequestOptions<never>): Promise<JsonResult<O['cmms.equipmentInspections.create'], 201>>;
@@ -243,7 +243,7 @@ export interface CmmsApi {
       };
       register: {
         /** `GET /equipment-inspections/register` · `equipment:read` */
-        get(query?: QueryOf<O['cmms.equipmentInspections.register.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query?: QueryOf<O['cmms.equipmentInspections.register.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       rounds: {
         /** `POST /equipment-inspections/rounds` · `equipment:write`, `intervention:write` */
@@ -266,7 +266,7 @@ export interface CmmsApi {
       consumption: {
         export: {
           /** `GET /equipments/consumption/export` · `equipment:read` */
-          get(query: QueryOf<O['cmms.equipments.consumption.export.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['cmms.equipments.consumption.export.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /equipments/{id}/consumption` · `equipment:read` */
         get(id: PathParam, query: QueryOf<O['cmms.equipments.consumption.get']>, options?: RequestOptions): Promise<JsonResult<O['cmms.equipments.consumption.get'], 200>>;
@@ -342,7 +342,7 @@ export interface CmmsApi {
       reliability: {
         export: {
           /** `GET /equipments/reliability/export` · `equipment:read` */
-          get(query: QueryOf<O['cmms.equipments.reliability.export.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['cmms.equipments.reliability.export.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /equipments/reliability` · `equipment:read` */
         get(query: QueryOf<O['cmms.equipments.reliability.get']>, options?: RequestOptions): Promise<JsonResult<O['cmms.equipments.reliability.get'], 200>>;

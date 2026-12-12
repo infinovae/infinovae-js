@@ -53,7 +53,7 @@ export interface AppearanceApi {
         /** `POST /appearance/sign-in/videos` · `module:write` */
         create(body: MultipartBody<O['appearance.signIn.videos.create']>, options?: RequestOptions<never>): Promise<JsonResult<O['appearance.signIn.videos.create'], 201>>;
         /** `GET /appearance/sign-in/videos/{id}` · `module:read` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
       wallpaper: {
         /** `GET /appearance/sign-in/wallpaper` */

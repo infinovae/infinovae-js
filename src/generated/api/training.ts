@@ -330,7 +330,7 @@ export interface TrainingApi {
     pathEnrolments: {
       attestation: {
         /** `GET /training/path-enrolments/{id}/attestation` · `training:read` */
-        get(id: PathParam, query?: QueryOf<O['training.pathEnrolments.attestation.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['training.pathEnrolments.attestation.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `DELETE /training/path-enrolments/{id}` · `training:write` */
       delete(id: PathParam, options?: RequestOptions): Promise<unknown>;
@@ -403,13 +403,13 @@ export interface TrainingApi {
       cep: {
         attendance: {
           /** `GET /training/registrations/{id}/cep/attendance/{period}` · `training:read` */
-          get(id: PathParam, period: PathParam, query?: QueryOf<O['training.registrations.cep.attendance.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, period: PathParam, query?: QueryOf<O['training.registrations.cep.attendance.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /training/registrations/{id}/cep` · `training:read` */
         get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['training.registrations.cep.get'], 200>>;
         registration: {
           /** `GET /training/registrations/{id}/cep/registration` · `training:read` */
-          get(id: PathParam, query?: QueryOf<O['training.registrations.cep.registration.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, query?: QueryOf<O['training.registrations.cep.registration.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
       };
       /** `POST /training/registrations/{id}/{move}` · `training:write` */
@@ -418,7 +418,7 @@ export interface TrainingApi {
       delete(id: PathParam, options?: RequestOptions): Promise<unknown>;
       documents: {
         /** `GET /training/registrations/{id}/documents/{kind}` · `training:read` */
-        get(id: PathParam, kind: PathParam, query?: QueryOf<O['training.registrations.documents.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, kind: PathParam, query?: QueryOf<O['training.registrations.documents.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       exportData: {
         /** `POST /training/registrations/export-data/aggregate` · `training:export` */
@@ -449,11 +449,11 @@ export interface TrainingApi {
       vov: {
         completion: {
           /** `GET /training/registrations/{id}/vov/completion` · `training:write` */
-          get(id: PathParam, query?: QueryOf<O['training.registrations.vov.completion.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, query?: QueryOf<O['training.registrations.vov.completion.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         registration: {
           /** `GET /training/registrations/{id}/vov/registration` · `training:read` */
-          get(id: PathParam, query?: QueryOf<O['training.registrations.vov.registration.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, query?: QueryOf<O['training.registrations.vov.registration.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `PUT /training/registrations/{id}/vov` · `training:write` */
         update(id: PathParam, body: JsonBody<O['training.registrations.vov.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['training.registrations.vov.update'], 200>>;
@@ -526,7 +526,7 @@ export interface TrainingApi {
       delete(id: PathParam, options?: RequestOptions): Promise<unknown>;
       documents: {
         /** `GET /training/sessions/{id}/documents/{kind}` · `training:read` */
-        get(id: PathParam, kind: PathParam, query?: QueryOf<O['training.sessions.documents.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, kind: PathParam, query?: QueryOf<O['training.sessions.documents.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       duplicate: {
         /** `POST /training/sessions/{id}/duplicate` · `training:write` */
@@ -534,7 +534,7 @@ export interface TrainingApi {
       };
       evaluationForm: {
         /** `GET /training/sessions/{id}/evaluation-form/{phase}` · `training:read` */
-        get(id: PathParam, phase: PathParam, query?: QueryOf<O['training.sessions.evaluationForm.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, phase: PathParam, query?: QueryOf<O['training.sessions.evaluationForm.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       evaluations: {
         /** `POST /training/sessions/{id}/evaluations/{phase}` · `training:write` */
@@ -564,7 +564,7 @@ export interface TrainingApi {
       };
       letters: {
         /** `GET /training/sessions/{id}/letters/{purpose}` · `training:read` */
-        get(id: PathParam, purpose: PathParam, query: QueryOf<O['training.sessions.letters.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, purpose: PathParam, query: QueryOf<O['training.sessions.letters.get']>, options?: RequestOptions): Promise<FileResponse>;
         /** `GET /training/sessions/{id}/letters` · `training:read` */
         list(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['training.sessions.letters.list'], 200>>;
       };
@@ -631,11 +631,11 @@ export interface TrainingApi {
           /** `POST /training/sessions/{id}/trainers/{trainer}/convocation` · `training:write` */
           create(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.convocation.create']>, options?: RequestOptions): Promise<JsonResult<O['training.sessions.trainers.convocation.create'], 201>>;
           /** `GET /training/sessions/{id}/trainers/{trainer}/convocation` · `training:read` */
-          get(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.convocation.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.convocation.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         mission: {
           /** `GET /training/sessions/{id}/trainers/{trainer}/mission` · `training:read` */
-          get(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.mission.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.mission.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         status: {
           /** `PUT /training/sessions/{id}/trainers/{trainer}/status` · `training:write` */
@@ -643,7 +643,7 @@ export interface TrainingApi {
         };
         subcontract: {
           /** `GET /training/sessions/{id}/trainers/{trainer}/subcontract` · `training:read` */
-          get(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.subcontract.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, trainer: PathParam, query?: QueryOf<O['training.sessions.trainers.subcontract.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
       };
       /** `PATCH /training/sessions/{id}` · `training:write` */
@@ -681,7 +681,7 @@ export interface TrainingApi {
         delete(slot: PathParam, registration: PathParam, options?: RequestOptions): Promise<unknown>;
         drawing: {
           /** `GET /training/slots/{slot}/attendance/{registration}/drawing` · `training:read` */
-          get(slot: PathParam, registration: PathParam, options?: RequestOptions): Promise<unknown>;
+          get(slot: PathParam, registration: PathParam, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `PUT /training/slots/{slot}/attendance/{registration}` · `training:write` */
         update(slot: PathParam, registration: PathParam, body: JsonBody<O['training.slots.attendance.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['training.slots.attendance.update'], 200>>;

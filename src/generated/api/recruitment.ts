@@ -92,7 +92,7 @@ export interface RecruitmentApi {
       delete(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['recruitment.candidates.delete'], 200>>;
       export: {
         /** `GET /candidates/{id}/export` · `recruitment:screen` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /candidates/{id}` · `recruitment:screen` */
       get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['recruitment.candidates.get'], 200>>;

@@ -105,7 +105,7 @@ export interface DonationApi {
        * `GET /donations/export` · `donation:export`
        * Not a paged list: answered whole.
        */
-      get(query?: QueryOf<O['donation.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query?: QueryOf<O['donation.export.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     exportData: {
       /** `POST /donations/export-data/aggregate` · `donation:export` */

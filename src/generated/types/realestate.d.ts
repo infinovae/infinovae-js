@@ -2009,8 +2009,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -2342,8 +2345,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -2358,8 +2364,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -2551,8 +2560,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -3050,8 +3062,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -7704,8 +7719,11 @@ export interface operations {
       path?: never;
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };

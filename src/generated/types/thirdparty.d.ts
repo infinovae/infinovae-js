@@ -960,8 +960,11 @@ export interface operations {
       path?: never;
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "text/csv": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -2810,8 +2813,14 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "image/png": Blob | Uint8Array;
+          "image/jpeg": Blob | Uint8Array;
+          "image/gif": Blob | Uint8Array;
+          "image/webp": Blob | Uint8Array;
+        };
       };
     };
   };

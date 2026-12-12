@@ -324,8 +324,13 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/xml": Blob | Uint8Array;
+          "text/csv": Blob | Uint8Array;
+          "text/plain": Blob | Uint8Array;
+        };
       };
     };
   };

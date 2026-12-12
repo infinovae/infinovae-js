@@ -155,7 +155,7 @@ export interface LeaveApi {
       statement: {
         export: {
           /** `GET /leave-requests/statement/export` · `leave:readAll` */
-          get(query: QueryOf<O['leave.requests.statement.export.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['leave.requests.statement.export.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /leave-requests/statement` · `leave:readAll` */
         get(query: QueryOf<O['leave.requests.statement.get']>, options?: RequestOptions): Promise<JsonResult<O['leave.requests.statement.get'], 200>>;

@@ -159,8 +159,12 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "video/mp4": Blob | Uint8Array;
+          "video/webm": Blob | Uint8Array;
+        };
       };
     };
   };

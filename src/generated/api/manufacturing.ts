@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/manufacturing.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   ListItem,
@@ -90,7 +91,7 @@ export interface ManufacturingApi {
       reopen(id: PathParam, body: JsonBody<O['manufacturing.boms.reopen']>, options?: RequestOptions<never>): Promise<JsonResult<O['manufacturing.boms.reopen'], 200>>;
       sheet: {
         /** `GET /boms/{id}/sheet` · `manufacturing:read` */
-        get(id: PathParam, query?: QueryOf<O['manufacturing.boms.sheet.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['manufacturing.boms.sheet.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `PATCH /boms/{id}` · `manufacturing:write` */
       update(id: PathParam, body: JsonBody<O['manufacturing.boms.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['manufacturing.boms.update'], 200>>;
@@ -148,7 +149,7 @@ export interface ManufacturingApi {
       };
       sheet: {
         /** `GET /manufacturing-orders/{id}/sheet` · `manufacturing:read` */
-        get(id: PathParam, query?: QueryOf<O['manufacturing.orders.sheet.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['manufacturing.orders.sheet.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       stats: {
         /** `GET /manufacturing-orders/stats` · `manufacturing:read` */

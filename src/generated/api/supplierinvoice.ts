@@ -318,7 +318,7 @@ export interface SupplierinvoiceApi {
         get(query: QueryOf<O['supplierinvoice.supplierPayments.summary.get']>, options?: RequestOptions): Promise<JsonResult<O['supplierinvoice.supplierPayments.summary.get'], 200>>;
         print: {
           /** `GET /supplier-payments/summary/print` · `supplierinvoice:read` */
-          get(query: QueryOf<O['supplierinvoice.supplierPayments.summary.print.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['supplierinvoice.supplierPayments.summary.print.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
       };
     };

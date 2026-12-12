@@ -224,7 +224,7 @@ export interface AccountingApi {
     };
     fec: {
       /** `GET /accounting/fec` · `accounting:read` */
-      get(query: QueryOf<O['accounting.fec.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['accounting.fec.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     funds: {
       cer: {
@@ -245,7 +245,7 @@ export interface AccountingApi {
       delete(id: PathParam, options?: RequestOptions): Promise<unknown>;
       deposit: {
         /** `GET /accounting/funds/deposit` · `accounting:read` */
-        get(query: QueryOf<O['accounting.funds.deposit.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['accounting.funds.deposit.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /accounting/funds` · `accounting:read` */
       list(query?: QueryOf<O['accounting.funds.list']>, options?: RequestOptions): Promise<JsonResult<O['accounting.funds.list'], 200>>;
@@ -260,18 +260,18 @@ export interface AccountingApi {
       publications: {
         document: {
           /** `GET /accounting/funds/publications/{id}/document` · `accounting:read` */
-          get(id: PathParam, query: QueryOf<O['accounting.funds.publications.document.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, query: QueryOf<O['accounting.funds.publications.document.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /accounting/funds/publications` · `accounting:read` */
         get(query: QueryOf<O['accounting.funds.publications.get']>, options?: RequestOptions): Promise<JsonResult<O['accounting.funds.publications.get'], 200>>;
       };
       report: {
         /** `GET /accounting/funds/{id}/report` · `accounting:read` */
-        get(id: PathParam, query?: QueryOf<O['accounting.funds.report.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['accounting.funds.report.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       statements: {
         /** `GET /accounting/funds/statements` · `accounting:read` */
-        get(query: QueryOf<O['accounting.funds.statements.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['accounting.funds.statements.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       thresholds: {
         /** `GET /accounting/funds/thresholds` · `accounting:read` */
@@ -339,7 +339,7 @@ export interface AccountingApi {
       };
       print: {
         /** `GET /accounting/micro/print` · `accounting:read` */
-        get(query: QueryOf<O['accounting.micro.print.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['accounting.micro.print.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       purchases: {
         /** `GET /accounting/micro/purchases` · `accounting:read` */
@@ -382,7 +382,7 @@ export interface AccountingApi {
     };
     print: {
       /** `GET /accounting/print` · `accounting:read` */
-      get(query: QueryOf<O['accounting.print.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['accounting.print.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     statements: {
       /** `GET /accounting/statements` · `accounting:read` */
@@ -401,7 +401,7 @@ export interface AccountingApi {
       };
       archive: {
         /** `GET /accounting/years/archive` · `accounting:read` */
-        get(query: QueryOf<O['accounting.years.archive.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['accounting.years.archive.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /accounting/years/close` · `accounting:write` */
       close(body: JsonBody<O['accounting.years.close']>, options?: RequestOptions<never>): Promise<JsonResult<O['accounting.years.close'], 200>>;

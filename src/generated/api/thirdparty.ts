@@ -169,7 +169,7 @@ export interface ThirdpartyApi {
         delete(id: PathParam, options?: RequestOptions): Promise<void>;
         fallback: {
           /** `GET /contacts/{id}/image/fallback` · `thirdparty:read` */
-          get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /contacts/{id}/image` · `thirdparty:read` */
         get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
@@ -333,7 +333,7 @@ export interface ThirdpartyApi {
          * `GET /customers/export` · `thirdparty:export`
          * Not a paged list: answered whole.
          */
-        get(query?: QueryOf<O['thirdparty.customers.export.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query?: QueryOf<O['thirdparty.customers.export.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       exportData: {
         /** `POST /customers/export-data/aggregate` · `thirdparty:export` */

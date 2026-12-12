@@ -193,9 +193,9 @@ export interface ItassetApi {
     };
     inventory: {
       /** `POST /itasset/inventory/{token}` */
-      create(token: PathParam, options?: RequestOptions): Promise<unknown>;
+      create(token: PathParam, options?: RequestOptions): Promise<JsonResult<O['itasset.inventory.create'], 200> | FileResponse>;
       /** `GET /itasset/inventory/{token}` */
-      get(token: PathParam, options?: RequestOptions): Promise<unknown>;
+      get(token: PathParam, options?: RequestOptions): Promise<JsonResult<O['itasset.inventory.get'], 200> | FileResponse>;
     };
     inventoryAddresses: {
       /** `POST /itasset/inventory-addresses` · `itasset:write` */
@@ -232,7 +232,7 @@ export interface ItassetApi {
       list(query?: QueryOf<O['itasset.receipts.list']>, options?: RequestOptions): Promise<JsonResult<O['itasset.receipts.list'], 200>>;
       payload: {
         /** `GET /itasset/receipts/{id}/payload` · `itasset:write` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['itasset.receipts.payload.get'], 200> | FileResponse>;
       };
       /** `POST /itasset/receipts/{id}/replay` · `itasset:write` */
       replay(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['itasset.receipts.replay'], 200>>;

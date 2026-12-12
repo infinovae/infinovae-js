@@ -146,7 +146,7 @@ export interface StockApi {
       scan(id: PathParam, body: JsonBody<O['stock.inventories.scan']>, options?: RequestOptions<never>): Promise<JsonResult<O['stock.inventories.scan'], 200>>;
       sheet: {
         /** `GET /inventories/{id}/sheet` · `stock:read` */
-        get(id: PathParam, query?: QueryOf<O['stock.inventories.sheet.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['stock.inventories.sheet.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /inventories/{id}/start` · `stock:write` */
       start(id: PathParam, body: JsonBody<O['stock.inventories.start']>, options?: RequestOptions<never>): Promise<JsonResult<O['stock.inventories.start'], 200>>;

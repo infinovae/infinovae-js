@@ -336,8 +336,12 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document": Blob | Uint8Array;
+          "application/vnd.oasis.opendocument.text": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -430,8 +434,12 @@ export interface operations {
       path?: never;
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document": Blob | Uint8Array;
+          "application/vnd.oasis.opendocument.text": Blob | Uint8Array;
+        };
       };
     };
   };

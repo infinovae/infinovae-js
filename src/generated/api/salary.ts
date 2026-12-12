@@ -158,7 +158,7 @@ export interface SalaryApi {
     };
     export: {
       /** `GET /salaries/export` · `salary:readAll` */
-      get(query: QueryOf<O['salary.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['salary.export.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     exportData: {
       /** `POST /salaries/export-data/aggregate` · `salary:export` */

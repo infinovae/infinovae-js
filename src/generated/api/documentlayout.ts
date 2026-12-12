@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/documentlayout.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   MultipartBody,
@@ -49,10 +50,10 @@ export interface DocumentlayoutApi {
       create(body: MultipartBody<O['documentlayout.office.create']>, options: RequestOptions<QueryOf<O['documentlayout.office.create']>>): Promise<JsonResult<O['documentlayout.office.create'], 201>>;
       example: {
         /** `GET /document-layouts/office/example` · `documentlayout:read` */
-        get(query: QueryOf<O['documentlayout.office.example.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['documentlayout.office.example.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /document-layouts/{id}/office` · `documentlayout:read` */
-      get(id: PathParam, query: QueryOf<O['documentlayout.office.get']>, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, query: QueryOf<O['documentlayout.office.get']>, options?: RequestOptions): Promise<FileResponse>;
       status: {
         /** `GET /document-layouts/office/status` · `documentlayout:read` */
         get(options?: RequestOptions): Promise<JsonResult<O['documentlayout.office.status.get'], 200>>;

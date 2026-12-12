@@ -800,8 +800,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/octet-stream": Blob | Uint8Array;
+        };
       };
     };
   };

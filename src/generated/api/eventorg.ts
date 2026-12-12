@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/eventorg.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   ListItem,
@@ -170,7 +171,7 @@ export interface EventorgApi {
       };
       badges: {
         /** `GET /organized-events/{id}/badges` · `eventorg:register` */
-        get(id: PathParam, query?: QueryOf<O['eventorg.organizedEvents.badges.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['eventorg.organizedEvents.badges.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /organized-events/{id}/cancel` · `eventorg:write` */
       cancel(id: PathParam, body: JsonBody<O['eventorg.organizedEvents.cancel']>, options?: RequestOptions<never>): Promise<JsonResult<O['eventorg.organizedEvents.cancel'], 200>>;

@@ -1242,8 +1242,14 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/json": Blob | Uint8Array;
+          "application/xml": Blob | Uint8Array;
+          "application/x-compress-zlib": Blob | Uint8Array;
+          "application/x-compress-gzip": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -1255,8 +1261,14 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/json": Blob | Uint8Array;
+          "application/xml": Blob | Uint8Array;
+          "application/x-compress-zlib": Blob | Uint8Array;
+          "application/x-compress-gzip": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -1537,8 +1549,12 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/json": Blob | Uint8Array;
+          "application/xml": Blob | Uint8Array;
+        };
       };
     };
   };

@@ -319,7 +319,7 @@ export interface RealestateApi {
       aids: {
         certificate: {
           /** `GET /leases/{id}/aids/{aid}/certificate` · `realestate:read` */
-          get(id: PathParam, aid: PathParam, query?: QueryOf<O['realestate.leases.aids.certificate.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, aid: PathParam, query?: QueryOf<O['realestate.leases.aids.certificate.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `POST /leases/{id}/aids` · `realestate:write` */
         create(id: PathParam, body: JsonBody<O['realestate.leases.aids.create']>, options?: RequestOptions<never>): Promise<JsonResult<O['realestate.leases.aids.create'], 201>>;
@@ -390,7 +390,7 @@ export interface RealestateApi {
       delete(id: PathParam, options?: RequestOptions): Promise<void>;
       depositReceipt: {
         /** `GET /leases/{id}/deposit-receipt` · `realestate:read` */
-        get(id: PathParam, query?: QueryOf<O['realestate.leases.depositReceipt.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['realestate.leases.depositReceipt.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       depositReturn: {
         /** `POST /leases/{id}/deposit-return` · `realestate:write` */
@@ -415,7 +415,7 @@ export interface RealestateApi {
         list(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['realestate.leases.dues.list'], 200>>;
         notice: {
           /** `GET /leases/{id}/dues/{due}/notice` · `realestate:read` */
-          get(id: PathParam, due: PathParam, query?: QueryOf<O['realestate.leases.dues.notice.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, due: PathParam, query?: QueryOf<O['realestate.leases.dues.notice.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `POST /leases/{id}/dues/{due}/payment-link` · `realestate:write` */
         paymentLink(id: PathParam, due: PathParam, body: JsonBody<O['realestate.leases.dues.paymentLink']>, options?: RequestOptions<never>): Promise<JsonResult<O['realestate.leases.dues.paymentLink'], 200>>;
@@ -427,7 +427,7 @@ export interface RealestateApi {
         };
         receipt: {
           /** `GET /leases/{id}/dues/{due}/receipt` · `realestate:read` */
-          get(id: PathParam, due: PathParam, query?: QueryOf<O['realestate.leases.dues.receipt.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, due: PathParam, query?: QueryOf<O['realestate.leases.dues.receipt.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `POST /leases/{id}/dues/{due}/reinvoice` · `realestate:write` */
         reinvoice(id: PathParam, due: PathParam, body: JsonBody<O['realestate.leases.dues.reinvoice']>, options?: RequestOptions<never>): Promise<JsonResult<O['realestate.leases.dues.reinvoice'], 200>>;
@@ -525,7 +525,7 @@ export interface RealestateApi {
         delete(id: PathParam, revision: PathParam, query: QueryOf<O['realestate.leases.revisions.delete']>, options?: RequestOptions): Promise<JsonResult<O['realestate.leases.revisions.delete'], 200>>;
         letter: {
           /** `GET /leases/{id}/revisions/{revision}/letter` · `realestate:read` */
-          get(id: PathParam, revision: PathParam, query?: QueryOf<O['realestate.leases.revisions.letter.get']>, options?: RequestOptions): Promise<unknown>;
+          get(id: PathParam, revision: PathParam, query?: QueryOf<O['realestate.leases.revisions.letter.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
       };
       rules: {
@@ -909,7 +909,7 @@ export interface RealestateApi {
       '2044': {
         cerfa: {
           /** `GET /realestate/results/2044/cerfa` · `realestate:read` */
-          get(query: QueryOf<O['realestate.results.2044.cerfa.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['realestate.results.2044.cerfa.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /realestate/results/2044` · `realestate:read` */
         get(query: QueryOf<O['realestate.results.2044.get']>, options?: RequestOptions): Promise<JsonResult<O['realestate.results.2044.get'], 200>>;

@@ -165,7 +165,7 @@ export interface EmployeeApi {
     };
     export: {
       /** `GET /employees/export` · `employee:export` */
-      get(query?: QueryOf<O['employee.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query?: QueryOf<O['employee.export.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     exportData: {
       /** `POST /employees/export-data/aggregate` · `employee:export` */

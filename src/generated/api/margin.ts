@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/margin.js';
 import type {
+  FileResponse,
   JsonResult,
   QueryOf,
   RequestOptions,
@@ -25,7 +26,7 @@ export interface MarginApi {
     report: {
       export: {
         /** `GET /margins/report/export` · `margin:read` */
-        get(query: QueryOf<O['margin.report.export.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['margin.report.export.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /margins/report` · `margin:read` */
       list(query: QueryOf<O['margin.report.list']>, options?: RequestOptions): Promise<JsonResult<O['margin.report.list'], 200>>;

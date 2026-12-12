@@ -133,7 +133,7 @@ export interface WebsiteApi {
       /** `POST /websites/{id}/model` · `website:write` */
       (id: PathParam, body: JsonBody<O['website.model']>, options?: RequestOptions<never>): Promise<JsonResult<O['website.model'], 200>>;
       /** `GET /websites/{id}/model` · `website:read` */
-      get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['website.model.get'], 200>>;
       /** `POST /websites/{id}/model/undo` · `website:write` */
       undo(id: PathParam, body: JsonBody<O['website.model.undo']>, options?: RequestOptions<never>): Promise<JsonResult<O['website.model.undo'], 200>>;
     };
@@ -187,7 +187,7 @@ export interface WebsiteApi {
       list(id: PathParam, query: QueryOf<O['website.stock.list']>, options?: RequestOptions): Promise<JsonResult<O['website.stock.list'], 200>>;
       thumb: {
         /** `GET /website-stock/{image}/thumb` · `website:read` */
-        get(image: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(image: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
     };
     submissions: {
@@ -223,7 +223,7 @@ export interface WebsiteApi {
       };
       pictures: {
         /** `GET /website-templates/{id}/pictures/{picture}` · `website:read` */
-        get(id: PathParam, picture: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, picture: PathParam, options?: RequestOptions): Promise<FileResponse>;
         /** `GET /website-templates/{id}/pictures` · `website:read` */
         list(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['website.templates.pictures.list'], 200>>;
       };

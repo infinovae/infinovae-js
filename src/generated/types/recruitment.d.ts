@@ -687,8 +687,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/zip": Blob | Uint8Array;
+        };
       };
     };
   };

@@ -588,8 +588,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -1297,10 +1300,35 @@ export interface operations {
           "application/json": {
             data: {
               product: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               incoming: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               outgoing: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               reserved: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               forecast: number;
             }[];
           };
@@ -1321,19 +1349,39 @@ export interface operations {
           "application/json": {
             data: {
               entity: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               kits: number;
               limitedBy: string;
               parts: {
                 product: string;
                 ref: string;
                 label: string;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 perKit: number;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 quantity: number;
               }[];
               warehouses: {
                 warehouse: string;
                 ref: string;
                 label: string;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 kits: number;
                 limitedBy: string;
               }[];
@@ -1364,13 +1412,48 @@ export interface operations {
               product: string;
               ref: string;
               label: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               current: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               incoming: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               outgoing: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               reserved: number;
               movements: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               averageCost: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               value: number;
             }[];
             meta: {
@@ -1382,7 +1465,17 @@ export interface operations {
               searched?: "words" | "contains";
               future: boolean;
               currency: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               value: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               currentValue: number;
             };
           };
@@ -1710,6 +1803,11 @@ export interface operations {
               warehouseRef: string;
               warehouseLabel: string;
               lot: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
             }[];
           };
@@ -1731,15 +1829,65 @@ export interface operations {
           "application/json": {
             data: {
               entity: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               incoming: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               outgoing: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               reserved: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               available: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               forecast: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               alert: number | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               desired: number | null;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               averageCost: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               value: number;
               currency: string;
               editable: boolean;
@@ -1759,6 +1907,11 @@ export interface operations {
         "application/json": {
           product: string;
           entity: string;
+          /**
+           * @description Unit price in minor units, scale 5 (1 = 10^-5).
+           *
+           *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+           */
           averageCost: number;
         };
       };
@@ -1792,10 +1945,35 @@ export interface operations {
                 id: string;
                 ref: string;
               };
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               expensed: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               held: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               before: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               after: number;
               at: string;
             }[];
@@ -1819,7 +1997,17 @@ export interface operations {
             data: {
               product: string;
               entity: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               alert: number | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               desired: number | null;
             }[];
           };
@@ -1837,7 +2025,17 @@ export interface operations {
         "application/json": {
           product: string;
           entity?: string;
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           alert?: number | null;
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           desired?: number | null;
         };
       };
@@ -1868,14 +2066,59 @@ export interface operations {
               product: string;
               ref: string;
               label: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               incoming: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               outgoing: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               reserved: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               forecast: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               alert: number | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               desired: number | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               toOrder: number;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               drafted: number;
             }[];
           };
@@ -1914,10 +2157,20 @@ export interface operations {
               warehouse: string;
               warehouseRef: string;
               warehouseLabel: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               kind: "manual" | "transfer" | "reception" | "shipment" | "sale" | "inventory" | "rental" | "scrap" | "consumption" | "production" | "return";
               label: string;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               unitCost: number;
               source: {
                 kind: string;
@@ -1956,7 +2209,17 @@ export interface operations {
           warehouse: string;
           /** @enum {string} */
           direction: "in" | "out";
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           quantity: number;
+          /**
+           * @description Unit price in minor units, scale 5 (1 = 10^-5).
+           *
+           *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+           */
           unitCost?: number;
           label?: string;
           /** Format: date-time */
@@ -1986,10 +2249,20 @@ export interface operations {
               warehouse: string;
               warehouseRef: string;
               warehouseLabel: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               kind: "manual" | "transfer" | "reception" | "shipment" | "sale" | "inventory" | "rental" | "scrap" | "consumption" | "production" | "return";
               label: string;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               unitCost: number;
               source: {
                 kind: string;
@@ -2093,6 +2366,11 @@ export interface operations {
           /** @enum {string} */
           direction: "in" | "out";
           serials: string[];
+          /**
+           * @description Unit price in minor units, scale 5 (1 = 10^-5).
+           *
+           *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+           */
           unitCost?: number;
           label?: string;
           /** Format: date-time */
@@ -2113,10 +2391,20 @@ export interface operations {
               warehouse: string;
               warehouseRef: string;
               warehouseLabel: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               kind: "manual" | "transfer" | "reception" | "shipment" | "sale" | "inventory" | "rental" | "scrap" | "consumption" | "production" | "return";
               label: string;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               unitCost: number;
               source: {
                 kind: string;
@@ -2166,7 +2454,17 @@ export interface operations {
               lotDates: "none" | "eatBy" | "sellBy" | "both";
               lot: string;
               eatBy: string | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               heldHere: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               averageCost: number;
               given: string;
             } | {
@@ -2200,12 +2498,22 @@ export interface operations {
           acceptExpired?: boolean;
           lines: {
             product: string;
+            /**
+             * @description Quantity in minor units, scale 3 (1 = 10^-3).
+             *
+             *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+             */
             quantity: number;
             lot?: string;
             /** Format: date-time */
             eatBy?: string | null;
             /** Format: date-time */
             sellBy?: string | null;
+            /**
+             * @description Unit price in minor units, scale 5 (1 = 10^-5).
+             *
+             *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+             */
             unitCost?: number;
           }[];
         };
@@ -2256,6 +2564,11 @@ export interface operations {
           product: string;
           from: string;
           to: string;
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           quantity: number;
           label?: string;
           /** Format: date-time */
@@ -2278,10 +2591,20 @@ export interface operations {
               warehouse: string;
               warehouseRef: string;
               warehouseLabel: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               kind: "manual" | "transfer" | "reception" | "shipment" | "sale" | "inventory" | "rental" | "scrap" | "consumption" | "production" | "return";
               label: string;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               unitCost: number;
               source: {
                 kind: string;
@@ -2332,6 +2655,11 @@ export interface operations {
               madeOn: string | null;
               scrappedOn: string | null;
               note: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               tracking: "lot" | "serial";
@@ -2378,6 +2706,11 @@ export interface operations {
           "application/json": {
             data: {
               lot: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               eatBy: string | null;
               sellBy: string | null;
@@ -2412,6 +2745,11 @@ export interface operations {
               madeOn: string | null;
               scrappedOn: string | null;
               note: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               tracking: "lot" | "serial";
@@ -2433,6 +2771,11 @@ export interface operations {
                 id: string;
                 path: string;
                 label: string;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 quantity: number;
               }[];
               trace: {
@@ -2441,6 +2784,11 @@ export interface operations {
                 ref: string;
                 label: string;
                 at: string;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 quantity: number;
                 party: string | null;
               }[];
@@ -2486,6 +2834,11 @@ export interface operations {
               madeOn: string | null;
               scrappedOn: string | null;
               note: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               tracking: "lot" | "serial";
@@ -2607,6 +2960,11 @@ export interface operations {
         "application/json": {
           reason: string;
           warehouse?: string;
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           quantity?: number;
           /** Format: date-time */
           date?: string;
@@ -2629,6 +2987,11 @@ export interface operations {
               madeOn: string | null;
               scrappedOn: string | null;
               note: string;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               quantity: number;
               /** @enum {string} */
               tracking: "lot" | "serial";
@@ -2650,6 +3013,11 @@ export interface operations {
                 id: string;
                 path: string;
                 label: string;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 quantity: number;
               }[];
               trace: {
@@ -2658,6 +3026,11 @@ export interface operations {
                 ref: string;
                 label: string;
                 at: string;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 quantity: number;
                 party: string | null;
               }[];

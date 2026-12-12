@@ -171,8 +171,18 @@ export interface components {
         label: string;
         /** @enum {string} */
         kind: "freight" | "customs" | "insurance" | "handling" | "other";
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         amount: number;
         currency: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         original: number;
         rate: number;
         rateSet: boolean;
@@ -191,13 +201,38 @@ export interface components {
         product: string;
         productRef: string;
         label: string;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         quantity: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         value: number;
         weight: number;
         volume: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         amount: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         unitCost: number;
       }[];
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       total: number;
       validatedAt: string | null;
       canceledAt: string | null;
@@ -377,8 +412,18 @@ export interface operations {
             label?: string;
             /** @enum {string} */
             kind?: "freight" | "customs" | "insurance" | "handling" | "other";
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             amount?: number;
             currency?: string;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             original?: number;
             rate?: number | null;
             /** @enum {string} */
@@ -487,8 +532,18 @@ export interface operations {
             label?: string;
             /** @enum {string} */
             kind?: "freight" | "customs" | "insurance" | "handling" | "other";
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             amount?: number;
             currency?: string;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             original?: number;
             rate?: number | null;
             /** @enum {string} */

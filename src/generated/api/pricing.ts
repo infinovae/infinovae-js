@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/pricing.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   ListItem,
@@ -54,7 +55,7 @@ export interface PricingApi {
       listAll(query?: Omit<QueryOf<O['pricing.priceRules.list']>, 'page'>, options?: RequestOptions): PageIterator<ListItem<O['pricing.priceRules.list']>>;
       priceList: {
         /** `GET /price-rules/price-list` · `pricing:read` */
-        get(query?: QueryOf<O['pricing.priceRules.priceList.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query?: QueryOf<O['pricing.priceRules.priceList.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       simulate: {
         /** `GET /price-rules/simulate` · `pricing:read` */

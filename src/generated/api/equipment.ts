@@ -108,7 +108,7 @@ export interface EquipmentApi {
     };
     labels: {
       /** `GET /equipments/labels` · `equipment:write` */
-      get(query: QueryOf<O['equipment.labels.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['equipment.labels.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     /** `GET /equipments` · `equipment:read` */
     list(query?: QueryOf<O['equipment.list']>, options?: RequestOptions): Promise<JsonResult<O['equipment.list'], 200>>;

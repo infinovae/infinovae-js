@@ -365,8 +365,11 @@ export interface operations {
       path?: never;
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "text/html": Blob | Uint8Array;
+        };
       };
     };
   };

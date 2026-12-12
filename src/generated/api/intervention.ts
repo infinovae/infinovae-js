@@ -135,7 +135,7 @@ export interface InterventionApi {
       /** `POST /interventions/{id}/certificate` · `intervention:write` */
       (id: PathParam, options?: RequestOptions): Promise<JsonResult<O['intervention.certificate'], 200>>;
       /** `GET /interventions/{id}/certificate` · `intervention:read` */
-      get(id: PathParam, query?: QueryOf<O['intervention.certificate.get']>, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, query?: QueryOf<O['intervention.certificate.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     checkMeasurements: {
       /** `GET /interventions/check-measurements` · `intervention:read` */

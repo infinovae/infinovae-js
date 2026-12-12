@@ -354,7 +354,7 @@ export interface ComplianceApi {
       };
       download: {
         /** `GET /compliance-binders/{id}/download` · `compliance:export` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /compliance-binders` · `compliance:export` */
       list(query?: QueryOf<O['compliance.binders.list']>, options?: RequestOptions): Promise<JsonResult<O['compliance.binders.list'], 200>>;
@@ -492,7 +492,7 @@ export interface ComplianceApi {
       decide(id: PathParam, body: JsonBody<O['compliance.ensCategories.decide']>, options?: RequestOptions<never>): Promise<JsonResult<O['compliance.ensCategories.decide'], 200>>;
       declaration: {
         /** `GET /compliance-ens-categories/{id}/declaration` · `compliance:read` */
-        get(id: PathParam, query?: QueryOf<O['compliance.ensCategories.declaration.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['compliance.ensCategories.declaration.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /compliance-ens-categories/{id}` · `compliance:read` */
       get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['compliance.ensCategories.get'], 200>>;

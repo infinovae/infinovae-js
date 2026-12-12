@@ -51,7 +51,7 @@ export interface DunningApi {
     send(body: JsonBody<O['dunning.send']>, options?: RequestOptions<never>): Promise<JsonResult<O['dunning.send'], 200>>;
     statement: {
       /** `GET /dunning/statement` · `dunning:read` */
-      get(query: QueryOf<O['dunning.statement.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['dunning.statement.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     stats: {
       /** `GET /dunning/stats` · `dunning:read` */

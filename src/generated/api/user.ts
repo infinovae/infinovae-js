@@ -81,7 +81,7 @@ export interface UserApi {
       delete(id: PathParam, options?: RequestOptions): Promise<void>;
       fallback: {
         /** `GET /users/{id}/image/fallback` · `user:read` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `GET /users/{id}/image` · `user:read` */
       get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;

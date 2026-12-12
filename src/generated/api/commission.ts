@@ -42,7 +42,7 @@ export interface CommissionApi {
   readonly commission: {
     export: {
       /** `GET /commissions/export` · `commission:read` */
-      get(query: QueryOf<O['commission.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(query: QueryOf<O['commission.export.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     invoice: {
       /** `GET /commissions/invoice` · `commission:readAll` */

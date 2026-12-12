@@ -190,12 +190,15 @@ export interface components {
       } | null;
       counter: string | null;
       counterReading: number | null;
+      /** Format: date-time */
       downtimeStart: string | null;
+      /** Format: date-time */
       downtimeEnd: string | null;
       downtimeMinutes: number;
       distanceKm: number | null;
       parts: {
         id: string;
+        /** Format: date-time */
         date: string;
         product: string;
         productLabel: string;
@@ -243,7 +246,9 @@ export interface components {
       }[];
       /** @enum {string|null} */
       vehicle: "car" | "van" | "truck" | "motorbike" | "moped" | "machinery" | "trailer" | "other" | null;
+      /** Format: date-time */
       plannedStart: string | null;
+      /** Format: date-time */
       plannedEnd: string | null;
       agendaEvent: string | null;
       description: string;
@@ -255,6 +260,7 @@ export interface components {
       };
       lines: {
         id: string;
+        /** Format: date-time */
         date: string;
         allDay: boolean;
         durationMinutes: number;
@@ -263,10 +269,13 @@ export interface components {
         technician: string | null;
       }[];
       totalMinutes: number;
+      /** Format: date-time */
       firstAt: string | null;
+      /** Format: date-time */
       lastAt: string | null;
       onlineAnswer: {
         name: string;
+        /** Format: date-time */
         at: string;
         ip: string;
         via: string;
@@ -280,6 +289,7 @@ export interface components {
         /** @enum {string} */
         unit: "week" | "month";
         until: string | null;
+        /** Format: date-time */
         nextStart: string | null;
         made: number;
       } | null;
@@ -287,6 +297,7 @@ export interface components {
       maintenancePlan: {
         id: string;
         label: string;
+        /** Format: date */
         dueOn: string | null;
       } | null;
       maintenanceRequest: {
@@ -319,6 +330,7 @@ export interface components {
         answered: boolean;
         failed: boolean;
         answeredBy: string | null;
+        /** Format: date-time */
         answeredAt: string | null;
       }[];
       checksSummary: {
@@ -341,15 +353,21 @@ export interface components {
       } | null;
       document: {
         attachment: string;
+        /** Format: date-time */
         generatedAt: string;
       } | null;
       certificate: {
         attachment: string;
+        /** Format: date-time */
         generatedAt: string;
       } | null;
+      /** Format: date-time */
       validatedAt: string | null;
+      /** Format: date-time */
       startedAt: string | null;
+      /** Format: date-time */
       doneAt: string | null;
+      /** Format: date-time */
       createdAt: string;
       version: number;
     };
@@ -2632,8 +2650,11 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };

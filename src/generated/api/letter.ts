@@ -99,10 +99,10 @@ export interface LetterApi {
         delete(id: PathParam, query: QueryOf<O['letter.templates.office.delete']>, options?: RequestOptions): Promise<JsonResult<O['letter.templates.office.delete'], 200>>;
         example: {
           /** `GET /letter-templates/office/example` · `letter:read` */
-          get(query: QueryOf<O['letter.templates.office.example.get']>, options?: RequestOptions): Promise<unknown>;
+          get(query: QueryOf<O['letter.templates.office.example.get']>, options?: RequestOptions): Promise<FileResponse>;
         };
         /** `GET /letter-templates/{id}/office` · `letter:read` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
         status: {
           /** `GET /letter-templates/office/status` · `letter:read` */
           get(options?: RequestOptions): Promise<JsonResult<O['letter.templates.office.status.get'], 200>>;

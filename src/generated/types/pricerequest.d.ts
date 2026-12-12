@@ -239,8 +239,18 @@ export interface components {
       productKind: "product" | "service";
       label: string;
       description: string;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       quantity: number;
       unit: string;
+      /**
+       * @description Unit price in minor units, scale 5 (1 = 10^-5).
+       *
+       *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+       */
       unitPrice: number;
       discount: number;
       vat: {
@@ -256,18 +266,30 @@ export interface components {
       } | null;
       /** @enum {string} */
       vatSector: "" | "taxed" | "exempt";
+      /** Format: date-time */
       periodStart: string | null;
+      /** Format: date-time */
       periodEnd: string | null;
       rental: {
         /** @enum {string} */
         unit: "hour" | "day" | "week" | "month";
         count: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         base: number;
         rate: number;
         extends?: string | null;
         repriced?: boolean;
         monthly?: boolean;
       } | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       net: number;
       source: {
         kind: string;
@@ -281,6 +303,11 @@ export interface components {
       } | null;
       progress: {
         line: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         total: number;
         cumulative: number;
         previous: number;
@@ -289,19 +316,45 @@ export interface components {
         month: string;
         coefficient: number;
         provisional: boolean;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         base: number;
         of: string | null;
         ofRef: string;
       } | null;
       cost?: {
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         unitCost: number;
         /** @enum {string} */
         source: "cost" | "average" | "supplier" | "manual" | "purchase" | "components" | "work";
+        /** Format: date-time */
         at: string;
       } | null;
       margin?: {
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         net: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         cost: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         margin: number;
         marginRate: number | null;
         markRate: number | null;
@@ -315,8 +368,18 @@ export interface components {
         /** @enum {string} */
         printMode: "all" | "hidePrices" | "hideQuantities" | "workOnly";
         priceForced: boolean;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         reference: number;
         indivisible: boolean;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit: number;
         fixed: boolean;
         optional: boolean;
@@ -334,6 +397,11 @@ export interface components {
           name: string;
           formula: string;
           counted: boolean;
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           value: number;
         }[];
         /** @enum {string} */
@@ -350,7 +418,17 @@ export interface components {
         code: string;
         scheme: string;
         product: string | null;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         amount: number;
         organisation: string;
         upstream?: boolean;
@@ -367,13 +445,28 @@ export interface components {
       productKind: "product" | "service";
       label: string;
       description: string;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       quantity: number;
       unit: string;
+      /**
+       * @description Unit price in minor units, scale 5 (1 = 10^-5).
+       *
+       *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+       */
       unitPrice: number;
       discount: number;
       vatRate: string;
       periodStart?: string | null;
       periodEnd?: string | null;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       packaging?: number | null;
       /** @enum {string} */
       priceSource: "customer" | "level" | "base" | "supplier" | "rule";
@@ -383,22 +476,67 @@ export interface components {
         scheme: string;
         label: string;
         unit: string;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         amount: number;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit: number;
         organisation: string;
       }[];
     };
     SaleTotals: {
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       net: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       vat: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       surcharge: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       gross: number;
       groups: {
         rate: number;
         category: string;
         exemption: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         base: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         vat: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         surcharge: number;
         surchargeRate: number;
       }[];
@@ -706,8 +844,18 @@ export interface operations {
             project?: string | null;
             label?: string;
             description?: string;
+            /**
+             * @description Quantity in minor units, scale 3 (1 = 10^-3).
+             *
+             *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+             */
             quantity?: number;
             unit?: string;
+            /**
+             * @description Unit price in minor units, scale 5 (1 = 10^-5).
+             *
+             *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+             */
             unitPrice?: number;
             discount?: number;
             vatRate?: string;
@@ -720,6 +868,11 @@ export interface operations {
               /** @enum {string} */
               unit: "hour" | "day" | "week" | "month";
               count: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               base: number;
               rate: number;
               extends?: string | null;
@@ -745,8 +898,18 @@ export interface operations {
               /** @enum {string} */
               printMode?: "all" | "hidePrices" | "hideQuantities" | "workOnly";
               priceForced?: boolean;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               reference?: number;
               indivisible?: boolean;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               perUnit?: number;
               fixed?: boolean;
               optional?: boolean;
@@ -777,12 +940,27 @@ export interface operations {
               code: string;
               scheme?: string;
               product?: string | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               perUnit?: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               amount?: number;
               organisation?: string;
               upstream?: boolean;
             } | null;
             cost?: {
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               unitCost: number;
               /** @enum {string} */
               source?: "cost" | "average" | "supplier" | "manual" | "purchase" | "components" | "work";
@@ -1229,8 +1407,18 @@ export interface operations {
             project?: string | null;
             label?: string;
             description?: string;
+            /**
+             * @description Quantity in minor units, scale 3 (1 = 10^-3).
+             *
+             *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+             */
             quantity?: number;
             unit?: string;
+            /**
+             * @description Unit price in minor units, scale 5 (1 = 10^-5).
+             *
+             *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+             */
             unitPrice?: number;
             discount?: number;
             vatRate?: string;
@@ -1243,6 +1431,11 @@ export interface operations {
               /** @enum {string} */
               unit: "hour" | "day" | "week" | "month";
               count: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               base: number;
               rate: number;
               extends?: string | null;
@@ -1268,8 +1461,18 @@ export interface operations {
               /** @enum {string} */
               printMode?: "all" | "hidePrices" | "hideQuantities" | "workOnly";
               priceForced?: boolean;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               reference?: number;
               indivisible?: boolean;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               perUnit?: number;
               fixed?: boolean;
               optional?: boolean;
@@ -1300,12 +1503,27 @@ export interface operations {
               code: string;
               scheme?: string;
               product?: string | null;
+              /**
+               * @description Quantity in minor units, scale 3 (1 = 10^-3).
+               *
+               *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+               */
               perUnit?: number;
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               amount?: number;
               organisation?: string;
               upstream?: boolean;
             } | null;
             cost?: {
+              /**
+               * @description Unit price in minor units, scale 5 (1 = 10^-5).
+               *
+               *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+               */
               unitCost: number;
               /** @enum {string} */
               source?: "cost" | "average" | "supplier" | "manual" | "purchase" | "components" | "work";
@@ -1374,6 +1592,11 @@ export interface operations {
           product?: string;
           /** @enum {string} */
           productKind?: "product" | "service";
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           quantity?: number;
         };
       };

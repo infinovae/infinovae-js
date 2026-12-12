@@ -325,7 +325,7 @@ export interface ProjectApi {
       };
       payroll: {
         /** `GET /timesheet/payroll` · `project:approve` */
-        get(query: QueryOf<O['project.timesheet.payroll.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['project.timesheet.payroll.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /timesheet/submit` · `project:time` */
       submit(body: JsonBody<O['project.timesheet.submit']>, options?: RequestOptions<never>): Promise<void>;

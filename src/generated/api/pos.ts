@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/pos.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   ListItem,
@@ -176,7 +177,7 @@ export interface PosApi {
       list(query: QueryOf<O['pos.floors.list']>, options?: RequestOptions): Promise<JsonResult<O['pos.floors.list'], 200>>;
       qr: {
         /** `GET /pos/floors/{id}/qr` · `pos:manage` */
-        get(id: PathParam, query?: QueryOf<O['pos.floors.qr.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['pos.floors.qr.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `PATCH /pos/floors/{id}` · `pos:manage` */
       update(id: PathParam, body: JsonBody<O['pos.floors.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['pos.floors.update'], 200>>;
@@ -258,7 +259,7 @@ export interface PosApi {
       };
       z: {
         /** `GET /pos/sessions/{id}/z` · `pos:read` */
-        get(id: PathParam, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, options?: RequestOptions): Promise<FileResponse>;
       };
     };
     stations: {
@@ -352,7 +353,7 @@ export interface PosApi {
         /** `POST /pos/tickets/{id}/bill` · `pos:sell` */
         create(id: PathParam, body: JsonBody<O['pos.tickets.bill.create']>, options?: RequestOptions<never>): Promise<JsonResult<O['pos.tickets.bill.create'], 201>>;
         /** `GET /pos/tickets/{id}/bill` · `pos:sell` */
-        get(id: PathParam, query?: QueryOf<O['pos.tickets.bill.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['pos.tickets.bill.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /pos/tickets/{id}/cancel` · `pos:sell` */
       cancel(id: PathParam, body: JsonBody<O['pos.tickets.cancel']>, options?: RequestOptions<never>): Promise<JsonResult<O['pos.tickets.cancel'], 200>>;
@@ -404,7 +405,7 @@ export interface PosApi {
       ready(id: PathParam, body: JsonBody<O['pos.tickets.ready']>, options?: RequestOptions<never>): Promise<JsonResult<O['pos.tickets.ready'], 200>>;
       receipt: {
         /** `GET /pos/tickets/{id}/receipt` · `pos:sell` */
-        get(id: PathParam, query?: QueryOf<O['pos.tickets.receipt.get']>, options?: RequestOptions): Promise<unknown>;
+        get(id: PathParam, query?: QueryOf<O['pos.tickets.receipt.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `POST /pos/tickets/{id}/split` · `pos:sell` */
       split(id: PathParam, body: JsonBody<O['pos.tickets.split']>, options?: RequestOptions<never>): Promise<JsonResult<O['pos.tickets.split'], 200>>;

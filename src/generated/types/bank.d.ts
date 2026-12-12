@@ -45,8 +45,18 @@ export interface components {
       notes: string;
       accountingAccount: string;
       entity: string;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       openingBalance: number;
       openingDate: string | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       balance: number;
       unreconciled: number;
       csvMapping: {
@@ -55,11 +65,21 @@ export interface components {
       synced: {
         provider: string;
         at: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         balance: number | null;
         day: string | null;
       } | null;
       balanceCheck?: {
         day: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         bank: number;
         /** @enum {string} */
         source: "sync" | "statement";
@@ -68,13 +88,28 @@ export interface components {
           id: string;
           reference: string;
         } | null;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         books: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         gap: number;
         lines: number;
         firstLine: string | null;
         lastLine: string | null;
         agreed: {
           day: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           bank: number;
           /** @enum {string} */
           source: "sync" | "statement";
@@ -91,6 +126,11 @@ export interface components {
         }[];
         alike: {
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           label: string;
           statements: {
@@ -100,18 +140,43 @@ export interface components {
         }[];
       } | null;
       summary?: {
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         unreconciledAmount: number;
         lateToReconcile: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         reconciledBalance: number;
         lastStatement: {
           id: string;
           reference: string;
           to: string | null;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           closingBalance: number | null;
         } | null;
         month: {
           month: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           in: number;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           out: number;
         };
       };
@@ -135,6 +200,11 @@ export interface components {
       debitDay: number | null;
       accountingAccount: string;
       notes: string;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       outstanding: number | null;
       cycle: {
         from: string;
@@ -146,11 +216,18 @@ export interface components {
       id: string;
       files?: number;
       account: string;
+      /** Format: date-time */
       date: string;
+      /** Format: date-time */
       valueDate: string | null;
       method: string;
       issuerBank: string;
       categories: string[];
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       amount: number;
       currency: string;
       counterAccount: string;
@@ -167,6 +244,7 @@ export interface components {
       } | null;
       reconciled: {
         statement: string;
+        /** Format: date-time */
         at: string;
       } | null;
       chequeDeposit: string | null;
@@ -177,6 +255,11 @@ export interface components {
         number: string;
         origin: string;
       } | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       balanceAfter: number | null;
       lateToReconcile: boolean;
       lateToDeposit: boolean;
@@ -190,7 +273,17 @@ export interface components {
       filename: string;
       from: string | null;
       to: string | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       openingBalance: number | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       closingBalance: number | null;
       duplicates: number;
       matched: number;
@@ -199,6 +292,11 @@ export interface components {
         id: string;
         date: string;
         valueDate: string | null;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         amount: number;
         label: string;
         counterparty: string;
@@ -211,7 +309,13 @@ export interface components {
         } | null;
         entry: {
           id: string;
+          /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           label: string;
           counterparty: string;
@@ -227,7 +331,13 @@ export interface components {
         } | null;
         entries: {
           id: string;
+          /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           label: string;
           counterparty: string;
@@ -245,6 +355,11 @@ export interface components {
           id: string;
           ref: string;
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           total: number;
           count: number;
         } | null;
@@ -252,12 +367,23 @@ export interface components {
           id: string;
           ref: string;
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           total: number;
           count: number;
         }[];
         candidates: {
           id: string;
+          /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           label: string;
           counterparty: string;
@@ -278,6 +404,11 @@ export interface components {
           from: string;
           closes: string;
           debit: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           total: number;
           count: number;
           receipts: number;
@@ -288,6 +419,11 @@ export interface components {
           id: string;
           ref: string;
           label: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           dueDate: string;
           named: boolean;
@@ -298,6 +434,11 @@ export interface components {
           kind: "exact" | "group" | "party";
           party: string;
           partyLabel: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           total: number;
           what?: string;
           whole?: boolean;
@@ -307,6 +448,11 @@ export interface components {
             ref: string;
             party: string;
             partyLabel: string;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             remaining: number;
             date: string;
             dueDate: string;
@@ -619,6 +765,11 @@ export interface operations {
               isDefault: boolean;
               isEnabled: boolean;
               entity: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               openingBalance: number;
               openingDate: string | null;
               last4: string;
@@ -672,15 +823,30 @@ export interface operations {
           "application/json": {
             data: {
               currency: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               balance: number;
               accounts: {
                 id: string;
                 label: string;
                 kind: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 balance: number;
               }[];
               months: {
                 month: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 balance: number | null;
               }[];
             }[];
@@ -743,6 +909,11 @@ export interface operations {
           notes?: string;
           accountingAccount?: string;
           entity?: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           openingBalance?: number;
           /** Format: date-time */
           openingDate?: string | null;
@@ -822,6 +993,11 @@ export interface operations {
           isEnabled?: boolean;
           notes?: string;
           accountingAccount?: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           openingBalance?: number;
           /** Format: date-time */
           openingDate?: string | null;
@@ -851,6 +1027,11 @@ export interface operations {
           "application/json": {
             data: {
               day: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               bank: number;
               /** @enum {string} */
               source: "sync" | "statement";
@@ -859,13 +1040,28 @@ export interface operations {
                 id: string;
                 reference: string;
               } | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               books: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               gap: number;
               lines: number;
               firstLine: string | null;
               lastLine: string | null;
               agreed: {
                 day: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 bank: number;
                 /** @enum {string} */
                 source: "sync" | "statement";
@@ -882,6 +1078,11 @@ export interface operations {
               }[];
               alike: {
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 label: string;
                 statements: {
@@ -942,6 +1143,11 @@ export interface operations {
         "application/json": {
           /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           label: string;
           counterparty?: string;
@@ -985,7 +1191,17 @@ export interface operations {
           to: string;
           /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           received?: number | null;
           label?: string;
           reference?: string;
@@ -1179,7 +1395,13 @@ export interface operations {
           "application/json": {
             data: {
               id: string;
+              /** Format: date-time */
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
               label: string;
               counterparty: string;
@@ -1415,6 +1637,11 @@ export interface operations {
         "application/json": {
           /** Format: date-time */
           date?: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount?: number;
           label?: string;
           counterparty?: string;
@@ -1461,6 +1688,11 @@ export interface operations {
               status: "draft" | "validated";
               account: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               total: number;
               count: number;
               note: string;
@@ -1471,6 +1703,11 @@ export interface operations {
               cheques?: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 reference: string;
                 counterparty: string;
@@ -1521,6 +1758,11 @@ export interface operations {
               status: "draft" | "validated";
               account: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               total: number;
               count: number;
               note: string;
@@ -1531,6 +1773,11 @@ export interface operations {
               cheques?: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 reference: string;
                 counterparty: string;
@@ -1560,6 +1807,11 @@ export interface operations {
             data: {
               id: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
               reference: string;
               counterparty: string;
@@ -1628,6 +1880,11 @@ export interface operations {
               status: "draft" | "validated";
               account: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               total: number;
               count: number;
               note: string;
@@ -1638,6 +1895,11 @@ export interface operations {
               cheques?: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 reference: string;
                 counterparty: string;
@@ -1695,6 +1957,11 @@ export interface operations {
               status: "draft" | "validated";
               account: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               total: number;
               count: number;
               note: string;
@@ -1705,6 +1972,11 @@ export interface operations {
               cheques?: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 reference: string;
                 counterparty: string;
@@ -1763,6 +2035,11 @@ export interface operations {
               status: "draft" | "validated";
               account: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               total: number;
               count: number;
               note: string;
@@ -1773,6 +2050,11 @@ export interface operations {
               cheques?: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 reference: string;
                 counterparty: string;
@@ -1813,6 +2095,11 @@ export interface operations {
               status: "draft" | "validated";
               account: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               total: number;
               count: number;
               note: string;
@@ -1823,6 +2110,11 @@ export interface operations {
               cheques?: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 reference: string;
                 counterparty: string;
@@ -1999,17 +2291,33 @@ export interface operations {
                 closes: string;
                 debit: string;
               };
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               outstanding: number;
               open: {
                 from: string;
                 closes: string;
                 debit: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 total: number;
                 count: number;
                 closed: boolean;
                 entries: {
                   id: string;
+                  /** Format: date-time */
                   date: string;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   amount: number;
                   label: string;
                   counterparty: string;
@@ -2028,6 +2336,11 @@ export interface operations {
               settlements: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 count: number;
                 closes: string;
@@ -2055,6 +2368,11 @@ export interface operations {
         "application/json": {
           /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
           /** Format: date */
           closes?: string;
@@ -2073,17 +2391,33 @@ export interface operations {
                 closes: string;
                 debit: string;
               };
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               outstanding: number;
               open: {
                 from: string;
                 closes: string;
                 debit: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 total: number;
                 count: number;
                 closed: boolean;
                 entries: {
                   id: string;
+                  /** Format: date-time */
                   date: string;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   amount: number;
                   label: string;
                   counterparty: string;
@@ -2102,6 +2436,11 @@ export interface operations {
               settlements: {
                 id: string;
                 date: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 count: number;
                 closes: string;
@@ -2142,7 +2481,17 @@ export interface operations {
               /** @enum {string} */
               searched?: "words" | "contains";
               totals: {
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 out: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 in: number;
                 count: number;
               };

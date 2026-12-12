@@ -79,7 +79,7 @@ export interface ResourceApi {
       create(body: JsonBody<O['resource.bookings.create']>, options?: RequestOptions<never>): Promise<JsonResult<O['resource.bookings.create'], 201>>;
       export: {
         /** `GET /resource-bookings/export` · `resource:read` */
-        get(query: QueryOf<O['resource.bookings.export.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query: QueryOf<O['resource.bookings.export.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       for: {
         /** `POST /resource-bookings/for` · `resource:read` */

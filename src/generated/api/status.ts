@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/status.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   ListItem,
@@ -153,7 +154,7 @@ export interface StatusApi {
       get(query?: QueryOf<O['status.page.get']>, options?: RequestOptions): Promise<JsonResult<O['status.page.get'], 200>>;
       preview: {
         /** `GET /status/page/preview` · `status:read` */
-        get(query?: QueryOf<O['status.page.preview.get']>, options?: RequestOptions): Promise<unknown>;
+        get(query?: QueryOf<O['status.page.preview.get']>, options?: RequestOptions): Promise<FileResponse>;
       };
       /** `PUT /status/page` · `status:manage` */
       update(body: JsonBody<O['status.page.update']>, options?: RequestOptions<never>): Promise<JsonResult<O['status.page.update'], 200>>;

@@ -2,6 +2,7 @@
 // Never edit by hand: generate again.
 import type { operations as O } from '../types/survey.js';
 import type {
+  FileResponse,
   JsonBody,
   JsonResult,
   ListItem,
@@ -62,7 +63,7 @@ export interface SurveyApi {
     };
     export: {
       /** `GET /surveys/{id}/export` · `survey:read` */
-      get(id: PathParam, query?: QueryOf<O['survey.export.get']>, options?: RequestOptions): Promise<unknown>;
+      get(id: PathParam, query?: QueryOf<O['survey.export.get']>, options?: RequestOptions): Promise<FileResponse>;
     };
     /** `GET /surveys/{id}` · `survey:read` */
     get(id: PathParam, options?: RequestOptions): Promise<JsonResult<O['survey.get'], 200>>;

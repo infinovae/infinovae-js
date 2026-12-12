@@ -181,8 +181,18 @@ export interface components {
       productKind: "product" | "service";
       label: string;
       description: string;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       quantity: number;
       unit: string;
+      /**
+       * @description Unit price in minor units, scale 5 (1 = 10^-5).
+       *
+       *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+       */
       unitPrice: number;
       discount: number;
       vat: {
@@ -198,18 +208,30 @@ export interface components {
       } | null;
       /** @enum {string} */
       vatSector: "" | "taxed" | "exempt";
+      /** Format: date-time */
       periodStart: string | null;
+      /** Format: date-time */
       periodEnd: string | null;
       rental: {
         /** @enum {string} */
         unit: "hour" | "day" | "week" | "month";
         count: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         base: number;
         rate: number;
         extends?: string | null;
         repriced?: boolean;
         monthly?: boolean;
       } | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       net: number;
       source: {
         kind: string;
@@ -223,6 +245,11 @@ export interface components {
       } | null;
       progress: {
         line: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         total: number;
         cumulative: number;
         previous: number;
@@ -231,19 +258,45 @@ export interface components {
         month: string;
         coefficient: number;
         provisional: boolean;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         base: number;
         of: string | null;
         ofRef: string;
       } | null;
       cost?: {
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         unitCost: number;
         /** @enum {string} */
         source: "cost" | "average" | "supplier" | "manual" | "purchase" | "components" | "work";
+        /** Format: date-time */
         at: string;
       } | null;
       margin?: {
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         net: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         cost: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         margin: number;
         marginRate: number | null;
         markRate: number | null;
@@ -257,8 +310,18 @@ export interface components {
         /** @enum {string} */
         printMode: "all" | "hidePrices" | "hideQuantities" | "workOnly";
         priceForced: boolean;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         reference: number;
         indivisible: boolean;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit: number;
         fixed: boolean;
         optional: boolean;
@@ -276,6 +339,11 @@ export interface components {
           name: string;
           formula: string;
           counted: boolean;
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           value: number;
         }[];
         /** @enum {string} */
@@ -292,7 +360,17 @@ export interface components {
         code: string;
         scheme: string;
         product: string | null;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         amount: number;
         organisation: string;
         upstream?: boolean;
@@ -308,13 +386,28 @@ export interface components {
       productKind: "product" | "service";
       label: string;
       description: string;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       quantity: number;
       unit: string;
+      /**
+       * @description Unit price in minor units, scale 5 (1 = 10^-5).
+       *
+       *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+       */
       unitPrice: number;
       discount: number;
       vatRate: string;
       periodStart?: string | null;
       periodEnd?: string | null;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       packaging?: number | null;
       /** @enum {string} */
       priceSource: "customer" | "level" | "base" | "supplier" | "rule";
@@ -324,7 +417,17 @@ export interface components {
         scheme: string;
         label: string;
         unit: string;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         amount: number;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit: number;
         organisation: string;
       }[];
@@ -348,8 +451,18 @@ export interface components {
       project?: string | null;
       label?: string;
       description?: string;
+      /**
+       * @description Quantity in minor units, scale 3 (1 = 10^-3).
+       *
+       *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+       */
       quantity?: number;
       unit?: string;
+      /**
+       * @description Unit price in minor units, scale 5 (1 = 10^-5).
+       *
+       *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+       */
       unitPrice?: number;
       discount?: number;
       vatRate?: string;
@@ -362,6 +475,11 @@ export interface components {
         /** @enum {string} */
         unit: "hour" | "day" | "week" | "month";
         count: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         base: number;
         rate: number;
         extends?: string | null;
@@ -387,8 +505,18 @@ export interface components {
         /** @enum {string} */
         printMode?: "all" | "hidePrices" | "hideQuantities" | "workOnly";
         priceForced?: boolean;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         reference?: number;
         indivisible?: boolean;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit?: number;
         fixed?: boolean;
         optional?: boolean;
@@ -419,12 +547,27 @@ export interface components {
         code: string;
         scheme?: string;
         product?: string | null;
+        /**
+         * @description Quantity in minor units, scale 3 (1 = 10^-3).
+         *
+         *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+         */
         perUnit?: number;
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         amount?: number;
         organisation?: string;
         upstream?: boolean;
       } | null;
       cost?: {
+        /**
+         * @description Unit price in minor units, scale 5 (1 = 10^-5).
+         *
+         *     Money: an integer in minor units at scale 5 (`Money.fromMinor(value, 5)`).
+         */
         unitCost: number;
         /** @enum {string} */
         source?: "cost" | "average" | "supplier" | "manual" | "purchase" | "components" | "work";
@@ -432,16 +575,51 @@ export interface components {
       } | null;
     };
     SaleTotals: {
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       net: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       vat: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       surcharge: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       gross: number;
       groups: {
         rate: number;
         category: string;
         exemption: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         base: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         vat: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         surcharge: number;
         surchargeRate: number;
       }[];
@@ -452,6 +630,11 @@ export interface components {
       supplier: string;
       supplierLabel: string;
       currency: string;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       amount: number;
       creditNote: {
         id: string;
@@ -527,45 +710,114 @@ export interface components {
         mode: string;
         value: number;
         includingTax: boolean;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         deducted: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         credited: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         left: number;
       } | null;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       paid: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       credited: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       applied: number;
       takenOver: boolean;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       paidBefore: number;
       paidBeforeDetail: {
         date: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         amount: number;
         method: string;
         reference: string;
         payment: string;
         account: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         total: number;
       }[];
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       gross: number;
+      /**
+       * @description Amount in minor units, scale 2 (1 = 10^-2).
+       *
+       *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+       */
       remaining: number;
       abandon: {
         /** @enum {string} */
         reason: "discount" | "dispute" | "difference" | "other";
         note: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         amount: number | null;
+        /** Format: date-time */
         at: string;
       } | null;
       abandonAsked: {
         /** @enum {string} */
         reason: "discount" | "dispute" | "difference" | "other";
         note: string;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         amount: number;
         /** @enum {string} */
         approval: "pending" | "refused";
+        /** Format: date-time */
         at: string;
       } | null;
       supplier: string;
       supplierLabel: string;
+      /** Format: date-time */
       date: string;
+      /** Format: date-time */
       dueDate: string;
       paymentTerms: string;
       paymentMethod: string;
@@ -580,16 +832,48 @@ export interface components {
       lines: components["schemas"]["SaleLine"][];
       totals: components["schemas"]["SaleTotals"];
       declared: {
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         net: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         vat: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         gross: number;
       } | null;
       gap: {
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         net: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         vat: number;
+        /**
+         * @description Amount in minor units, scale 2 (1 = 10^-2).
+         *
+         *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+         */
         gross: number;
       } | null;
+      /** Format: date-time */
       validatedAt: string | null;
+      /** Format: date-time */
       createdAt: string;
       version: number;
     };
@@ -890,7 +1174,17 @@ export interface operations {
               currency: string;
               months: {
                 month: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 previous: number;
               }[];
             }[];
@@ -917,13 +1211,28 @@ export interface operations {
             data: {
               currency: string;
               invoiced: {
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
                 count: number;
               };
               credited: {
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
                 count: number;
               };
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               settled: number;
               payDays: {
                 days: number | null;
@@ -931,21 +1240,56 @@ export interface operations {
               };
               months: {
                 month: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 invoiced: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 credited: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 settled: number;
               }[];
               statuses: {
                 status: string;
                 count: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 due: number;
                 partly: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 partlyNet: number;
               }[];
               parties: {
                 party: string;
                 label: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
                 count: number;
               }[];
@@ -979,7 +1323,17 @@ export interface operations {
                 label: string;
                 /** @enum {string} */
                 productKind: "product" | "service";
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
+                /**
+                 * @description Quantity in minor units, scale 3 (1 = 10^-3).
+                 *
+                 *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+                 */
                 quantity: number;
               }[];
             }[];
@@ -1005,9 +1359,19 @@ export interface operations {
               buckets: {
                 /** @enum {string} */
                 bucket: "current" | "late30" | "late60" | "late90" | "later";
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
                 invoices: number;
               }[];
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               late: number;
               lateInvoices: number;
             }[];
@@ -1098,8 +1462,23 @@ export interface operations {
             [key: string]: unknown;
           };
           declared?: {
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             net: number;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             vat: number;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             gross: number;
           } | null;
           lines?: components["schemas"]["SaleLineInput"][];
@@ -1419,7 +1798,17 @@ export interface operations {
               supplierLabel: string;
               date: string;
               currency: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               net: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               entityNet: number;
               project: string | null;
               orders: string[];
@@ -1505,8 +1894,23 @@ export interface operations {
             [key: string]: unknown;
           };
           declared?: {
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             net: number;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             vat: number;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             gross: number;
           } | null;
           lines?: components["schemas"]["SaleLineInput"][];
@@ -1536,6 +1940,11 @@ export interface operations {
           "application/json": {
             data: {
               problems: string[];
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               tolerance: number;
             };
           };
@@ -1717,6 +2126,11 @@ export interface operations {
           product?: string;
           /** @enum {string} */
           productKind?: "product" | "service";
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           quantity?: number;
         };
       };
@@ -1771,6 +2185,11 @@ export interface operations {
           order: string;
           /** @enum {string} */
           mode: "amount";
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           value: number;
           includingTax: boolean;
         };
@@ -1802,8 +2221,23 @@ export interface operations {
               ref: string;
               supplierRef: string;
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               net: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               left: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               deductible: number;
               origins: {
                 id: string;
@@ -1947,6 +2381,11 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": {
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount: number;
         };
       };
@@ -1972,6 +2411,11 @@ export interface operations {
       content: {
         "application/json": {
           invoice: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount?: number;
         };
       };
@@ -2039,6 +2483,11 @@ export interface operations {
           uses: {
             credit: string;
             invoice: string;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             amount: number;
           }[];
         };
@@ -2062,6 +2511,11 @@ export interface operations {
         "application/json": {
           /** Format: date-time */
           date: string;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           amount?: number;
           method?: string;
           bankAccount?: string;
@@ -2069,6 +2523,11 @@ export interface operations {
           reference?: string;
           note?: string;
           rate?: number | null;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           entityAmount?: number | null;
         };
       };
@@ -2083,11 +2542,27 @@ export interface operations {
               /** @enum {string} */
               kind: "paid" | "refund" | "returned";
               supplier: string;
+              /** Format: date-time */
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
               currency: string;
               rate: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               entityAmount: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               exchangeDifference: number | null;
               method: string;
               bankAccount: string;
@@ -2099,12 +2574,38 @@ export interface operations {
                 invoice: string;
                 ref: string;
                 supplierRef: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 entityAmount: number | null;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 exchangeDifference: number | null;
               }[];
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               overpaid: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               writtenOff: number;
+              /** Format: date-time */
               createdAt: string;
             };
           };
@@ -2279,11 +2780,27 @@ export interface operations {
               /** @enum {string} */
               kind: "paid" | "refund" | "returned";
               supplier: string;
+              /** Format: date-time */
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
               currency: string;
               rate: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               entityAmount: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               exchangeDifference: number | null;
               method: string;
               bankAccount: string;
@@ -2295,12 +2812,38 @@ export interface operations {
                 invoice: string;
                 ref: string;
                 supplierRef: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 entityAmount: number | null;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 exchangeDifference: number | null;
               }[];
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               overpaid: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               writtenOff: number;
+              /** Format: date-time */
               createdAt: string;
             }[];
           };
@@ -2343,25 +2886,85 @@ export interface operations {
                 reference: string;
                 rate: number | null;
                 category: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 vat: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 gross: number;
               }[];
               totals: {
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 net: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 vat: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 gross: number;
                 byRate: {
                   rate: number | null;
                   category: string;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   net: number;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   vat: number;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   gross: number;
                 }[];
                 byMonth: {
                   month: string;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   net: number;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   vat: number;
+                  /**
+                   * @description Amount in minor units, scale 2 (1 = 10^-2).
+                   *
+                   *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                   */
                   gross: number;
                 }[];
               };
@@ -2402,8 +3005,11 @@ export interface operations {
       path?: never;
     };
     responses: {
+      /** @description The file. */
       200: {
-        content?: never;
+        content: {
+          "application/pdf": Blob | Uint8Array;
+        };
       };
     };
   };
@@ -2432,11 +3038,27 @@ export interface operations {
               /** @enum {string} */
               kind: "paid" | "refund" | "returned";
               supplier: string;
+              /** Format: date-time */
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
               currency: string;
               rate: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               entityAmount: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               exchangeDifference: number | null;
               method: string;
               bankAccount: string;
@@ -2448,12 +3070,38 @@ export interface operations {
                 invoice: string;
                 ref: string;
                 supplierRef: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 entityAmount: number | null;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 exchangeDifference: number | null;
               }[];
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               overpaid: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               writtenOff: number;
+              /** Format: date-time */
               createdAt: string;
             }[];
             meta: {
@@ -2485,16 +3133,36 @@ export interface operations {
           reference?: string;
           note?: string;
           rate?: number | null;
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           entityAmount?: number | null;
           allocations: {
             invoice: string;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             amount: number;
           }[];
+          /**
+           * @description Amount in minor units, scale 2 (1 = 10^-2).
+           *
+           *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+           */
           overpaid?: number;
           acceptOverpayment?: boolean;
           credits?: {
             credit: string;
             invoice: string;
+            /**
+             * @description Amount in minor units, scale 2 (1 = 10^-2).
+             *
+             *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+             */
             amount: number;
           }[];
           writeOff?: {
@@ -2517,11 +3185,27 @@ export interface operations {
               /** @enum {string} */
               kind: "paid" | "refund" | "returned";
               supplier: string;
+              /** Format: date-time */
               date: string;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               amount: number;
               currency: string;
               rate: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               entityAmount: number | null;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               exchangeDifference: number | null;
               method: string;
               bankAccount: string;
@@ -2533,12 +3217,38 @@ export interface operations {
                 invoice: string;
                 ref: string;
                 supplierRef: string;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 amount: number;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 entityAmount: number | null;
+                /**
+                 * @description Amount in minor units, scale 2 (1 = 10^-2).
+                 *
+                 *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+                 */
                 exchangeDifference: number | null;
               }[];
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               overpaid: number;
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               writtenOff: number;
+              /** Format: date-time */
               createdAt: string;
             };
           };
@@ -3135,6 +3845,11 @@ export interface operations {
           product?: string;
           /** @enum {string} */
           productKind?: "product" | "service";
+          /**
+           * @description Quantity in minor units, scale 3 (1 = 10^-3).
+           *
+           *     Quantity: an integer in minor units at scale 3 (`Money.fromMinor(value, 3)`).
+           */
           quantity?: number;
         };
       };
@@ -3193,6 +3908,11 @@ export interface operations {
               overpayment: "refused" | "confirm" | "approval";
               /** @enum {string} */
               underpayment: "refused" | "confirm" | "approval";
+              /**
+               * @description Amount in minor units, scale 2 (1 = 10^-2).
+               *
+               *     Money: an integer in minor units at scale 2 (`Money.fromMinor(value, 2)`).
+               */
               paymentTolerance: number;
               rate: number | null;
             };

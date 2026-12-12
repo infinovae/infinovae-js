@@ -8,7 +8,7 @@
  * Infinovae next to this repository). Needs Node >= 22.18 (type stripping).
  *
  * Output, one set per module (the operation's first tag):
- * - `src/generated/types/<module>.ts`: openapi-typescript's types for that
+ * - `src/generated/types/<module>.d.ts`: openapi-typescript's types for that
  *   module's operations and the schemas they refer to;
  * - `src/generated/api/<module>.ts`: the facade's types (`client.invoice.list`)
  *   and the runtime table of the module's operations;
@@ -430,7 +430,7 @@ for (const module of modules) {
   });
   const types = `${HEADER}/* eslint-disable */\n${lighter(astToString(ast))}`;
   typesBytes += Buffer.byteLength(types);
-  await writeFile(join(out, 'types', `${module}.ts`), types);
+  await writeFile(join(out, 'types', `${module}.d.ts`), types);
 
   const moduleTops = [...tops].filter(([, entry]) => entry.module === module);
   let api = `${HEADER}import type { operations as O } from '../types/${module}.js';\n`;

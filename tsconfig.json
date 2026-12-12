@@ -14,7 +14,8 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": false,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": { "@infinovae/sdk": ["./src/index.ts"] }
   },
   "include": ["src", "test", "scripts", "examples", "vitest.config.ts"]
 }

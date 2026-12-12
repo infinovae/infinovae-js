@@ -1,0 +1,21 @@
+# Changelog
+
+The version of this library is the version of Infinovae whose public
+contract it was generated from.
+
+## 0.49.0
+
+First release, generated from Infinovae 0.49.0's public contract.
+
+- Every public operation (4,275 in 126 modules) as a typed method named
+  after its `operationId`: `client.invoice.validate(id, body)`.
+- Retries on 429 (honouring `Retry-After`), 503 and network failures, for
+  requests that may be sent twice; an `Idempotency-Key` on every POST.
+- `InfinovaeError` from `application/problem+json`, with `isNotFound()`,
+  `isConflict()`, `isValidation()`, `isRateLimited()`.
+- The token's rate from `X-RateLimit-*` (`client.rateLimit`).
+- Pagers beside paged lists: `for await (const x of client.invoice.listAll())`.
+- Files: downloads as `FileResponse` (file name from `Content-Disposition`),
+  uploads from `Blob`, `File`, `Uint8Array` or `{ data, filename }`.
+- `Money`, `toMinor`, `fromMinor`: amounts in minor units, never floats.
+- `verifyWebhook` and `signWebhook`, with Web Crypto.

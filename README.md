@@ -1,3 +1,5 @@
+<p align="center"><img src="https://doc.infinovae.net/logo.svg" alt="Infinovae" width="96"></p>
+
 # @infinovae/sdk
 
 The JavaScript and TypeScript client for the [Infinovae](https://www.infinovae.com) REST API.

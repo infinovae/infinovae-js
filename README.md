@@ -244,13 +244,10 @@ nothing at run time.
 
 ## For the maintainer: publishing
 
-Releases are published by [`.github/workflows/release.yml`](.github/workflows/release.yml) when a
-tag `v<version>` is pushed, with npm provenance. It needs:
-
-- the GitHub repository `infinovae/infinovae-js`;
-- the npm organisation `infinovae` (scope `@infinovae`), with a granular access token allowed to
-  publish `@infinovae/sdk`, stored as the repository secret `NPM_TOKEN` (or, instead, npm trusted
-  publishing configured for this repository and workflow).
+Releases are staged on npm by [`.github/workflows/release.yml`](.github/workflows/release.yml)
+when a tag `v<version>` is pushed, through npm trusted publishing: no token, provenance included.
+A staged version goes live once a maintainer of the npm organisation `infinovae` approves it with
+their security key, under **Staged Packages** on npmjs.com (or `npm stage approve <stage-id>`).
 
 To release a new Infinovae version: `pnpm generate` against its contract, set `version` in
 `package.json` to it, add a CHANGELOG entry, commit, tag `v<version>`, push the tag.

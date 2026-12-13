@@ -1,8 +1,7 @@
-# Publishes @infinovae/sdk to npm when a tag v<version> is pushed.
-#
-# Needs the repository secret NPM_TOKEN: an npm granular access token allowed
-# to publish @infinovae/sdk (npm organisation "infinovae"). With npm trusted
-# publishing configured for this repository instead, NODE_AUTH_TOKEN can go.
+# Stages @infinovae/sdk on npm when a tag v<version> is pushed, by npm trusted
+# publishing (OIDC): no token. The version goes live once a maintainer approves
+# it, with their security key, under Staged Packages on npmjs.com
+# (or `npm stage approve <stage-id>`).
 name: Release
 
 on:
@@ -11,7 +10,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing, and provenance with it
 
 jobs:
   publish:
@@ -22,7 +21,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
@@ -31,6 +30,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Staging by trusted publishing needs npm 11.15 or later.
+      - run: npm install --global npm@latest
+      - run: npm stage publish --access public

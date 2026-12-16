@@ -1,6 +1,6 @@
 {
   "name": "@infinovae/sdk",
-  "version": "0.59.0",
+  "version": "0.60.0",
   "description": "TypeScript/JavaScript client for the Infinovae REST API: typed operations, retries, idempotency, pagination, files, money and webhook verification.",
   "license": "MIT",
   "author": "Régis Houssin",
